@@ -22,7 +22,14 @@ import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import type { UserRole } from '@/types';
 
-const VALID_ROLES: UserRole[] = ['student', 'educator', 'sme', 'regional_manager'];
+const VALID_ROLES: UserRole[] = [
+  'student',
+  'intern',
+  'educator',
+  'ldm',
+  'sme',
+  'regional_manager',
+];
 
 const ROLE_HIGHLIGHTS = [
   { icon: Code2, title: 'Students', desc: 'Interactive coding labs, multi-language editor & hints.' },

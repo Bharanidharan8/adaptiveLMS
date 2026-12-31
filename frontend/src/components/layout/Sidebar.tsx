@@ -37,14 +37,23 @@ const ROLE_MENU_ITEMS: Record<UserRole, NavItem[]> = {
     { label: 'My Courses', href: '/dashboard/student/courses', icon: BookOpen },
     { label: 'Submissions', href: '/dashboard/student/submissions', icon: FileCheck2 },
   ],
+  intern: [
+    { label: 'Overview', href: '/dashboard/intern', icon: LayoutDashboard, exact: true },
+    { label: 'My Training Courses', href: '/dashboard/intern', icon: BookOpen },
+  ],
   educator: [
     { label: 'Overview', href: '/dashboard/educator', icon: LayoutDashboard, exact: true },
     { label: 'Batches', href: '/dashboard/educator/batches', icon: Users },
     { label: 'Escalation Alerts', href: '/dashboard/educator/alerts', icon: AlertTriangle },
   ],
+  ldm: [
+    { label: 'Delivery Overview', href: '/dashboard/ldm', icon: LayoutDashboard, exact: true },
+    { label: 'Batches & Mapping', href: '/dashboard/educator/batches', icon: Users },
+  ],
   sme: [
     { label: 'Overview', href: '/dashboard/sme', icon: LayoutDashboard, exact: true },
     { label: 'Courses', href: '/dashboard/sme/courses', icon: BookOpen },
+    { label: 'Interns & Promotion', href: '/dashboard/sme/interns', icon: Users },
     { label: 'Error Diagnostics', href: '/dashboard/sme/diagnostics', icon: Activity },
   ],
   regional_manager: [
@@ -59,8 +68,14 @@ const ROLE_WORKSPACE_ITEMS: Record<UserRole, NavItem[]> = {
     { label: 'Lab Problems', href: '/dashboard/student/labs', icon: Code2 },
     { label: 'Code Editor', href: '/dashboard/editor', icon: TerminalSquare },
   ],
+  intern: [
+    { label: 'Code Editor', href: '/dashboard/editor', icon: TerminalSquare },
+  ],
   educator: [
     { label: 'Submissions & Code', href: '/dashboard/educator/submissions', icon: FileCheck2 },
+    { label: 'Code Editor', href: '/dashboard/editor', icon: TerminalSquare },
+  ],
+  ldm: [
     { label: 'Code Editor', href: '/dashboard/editor', icon: TerminalSquare },
   ],
   sme: [

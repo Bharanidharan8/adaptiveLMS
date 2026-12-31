@@ -1,4 +1,16 @@
-export type UserRole = 'student' | 'educator' | 'sme' | 'regional_manager';
+export type UserRole =
+  | 'student'
+  | 'intern'
+  | 'educator'
+  | 'ldm'
+  | 'sme'
+  | 'regional_manager';
+
+export type ProgramTrack = 'BCAP' | 'CRT';
+
+export type RequestPriority = 'low' | 'medium' | 'high';
+
+export type CourseRequestStatus = 'pending' | 'approved' | 'delivered' | 'rejected';
 
 export type Difficulty = 'easy' | 'medium' | 'hard';
 
@@ -280,4 +292,56 @@ export interface ExecuteResponse {
   exit_code: number;
   execution_time_ms: number;
   timed_out: boolean;
+}
+
+// LDM → SME Course Requests (BCAP / CRT Programs)
+export interface CourseRequest {
+  id: number | string;
+  topic: string;
+  program: ProgramTrack;
+  target_batch: string;
+  priority: RequestPriority;
+  status: CourseRequestStatus;
+  notes?: string | null;
+  requested_by?: number | string | null;
+  requested_by_name?: string | null;
+  assigned_course_id?: number | string | null;
+  assigned_course_title?: string | null;
+  created_at: string;
+}
+
+export interface CourseRequestCreatePayload {
+  topic: string;
+  program: ProgramTrack;
+  target_batch: string;
+  priority: RequestPriority;
+  notes?: string;
+}
+
+export interface CourseRequestUpdatePayload {
+  status: CourseRequestStatus;
+  assigned_course_id?: number | string | null;
+  notes?: string;
+}
+
+// Intern Trainer Profile & Promotion Lifecycle
+export interface InternProfile {
+  id: number | string;
+  name: string;
+  email: string;
+  role: 'intern' | 'educator';
+  mentor_name?: string | null;
+  allotted_courses: {
+    id: number | string;
+    title: string;
+    progress_percent: number;
+  }[];
+  promoted_at?: string | null;
+  created_at: string;
+}
+
+export interface InternPromoteResponse {
+  user: User;
+  preserved_courses_count: number;
+  message: string;
 }

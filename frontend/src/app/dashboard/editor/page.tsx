@@ -178,17 +178,16 @@ export default function StandaloneCodeEditorPage() {
             value={currentCode}
             onChange={handleCodeChange}
             onReset={handleReset}
-            onRunShortcut={() => void handleRun()}
-            minHeightClass="min-h-[460px]"
+            minHeightClass="min-h-[430px]"
             placeholder={`Write your ${LANGUAGES[language].label} code here...`}
             footer={
               <>
-                <p className="text-xs text-slate-500 dark:text-zinc-400">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   Press{' '}
-                  <kbd className="rounded border border-slate-300 bg-white px-1.5 py-0.5 font-mono text-[10px] dark:border-zinc-700 dark:bg-zinc-800">
-                    Ctrl+Enter
+                  <kbd className="rounded border border-slate-300 bg-white px-1 py-0.5 font-mono text-[10px] dark:border-slate-700 dark:bg-slate-800">
+                    Tab
                   </kbd>{' '}
-                  to run &middot; 5s timeout.
+                  to indent (4 spaces). Execution timeout: 5 seconds.
                 </p>
                 <Button
                   onClick={() => void handleRun()}
@@ -247,7 +246,7 @@ export default function StandaloneCodeEditorPage() {
               </div>
             </div>
 
-            <div className="min-h-[280px] flex-1 space-y-3 bg-[#0c0c10] p-4 font-mono text-sm leading-relaxed">
+            <div className="min-h-[260px] flex-1 space-y-3 bg-slate-950 p-4 font-mono text-xs">
               {running ? (
                 <p className="animate-pulse text-indigo-300">
                   Running {LANGUAGES[language].label}...

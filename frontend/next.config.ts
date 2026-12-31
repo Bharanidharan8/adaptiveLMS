@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* Disabled partialPrefetching so client-auth protected /dashboard/* routes don't trigger dropped-segment instant validation warnings */
-  cacheComponents: false,
+  /* config options here */
+  cacheComponents: true,
   partialPrefetching: false,
   turbopack: {
     rules: {

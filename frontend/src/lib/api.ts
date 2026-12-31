@@ -7,6 +7,9 @@ import type {
   BatchStudentEnrollPayload,
   Course,
   CourseCreatePayload,
+  CourseRequest,
+  CourseRequestCreatePayload,
+  CourseRequestUpdatePayload,
   CourseUpdatePayload,
   DiagnosticsAnalytics,
   ErrorDiagnosticEvent,
@@ -14,6 +17,8 @@ import type {
   ExecuteRequest,
   ExecuteResponse,
   HealthDbResponse,
+  InternProfile,
+  InternPromoteResponse,
   LabCreatePayload,
   LabProblem,
   LabUpdatePayload,
@@ -310,5 +315,33 @@ export const api = {
   execute: {
     run: (payload: ExecuteRequest) =>
       request<ExecuteResponse>('/execute', { method: 'POST', body: payload }),
+  },
+
+  // LDM → SME Course Requests (BCAP / CRT)
+  courseRequests: {
+    list: (params?: { program?: string; status?: string; priority?: string }) =>
+      request<CourseRequest[]>(`/course-requests${buildQuery(params)}`),
+    create: (payload: CourseRequestCreatePayload) =>
+      request<CourseRequest>('/course-requests', { method: 'POST', body: payload }),
+    update: (id: number | string, payload: CourseRequestUpdatePayload) =>
+      request<CourseRequest>(`/course-requests/${encodeURIComponent(String(id))}`, {
+        method: 'PATCH',
+        body: payload,
+      }),
+  },
+
+  // Intern Trainer Lifecycle & Promotion to Educator
+  interns: {
+    list: () => request<InternProfile[]>('/interns'),
+    allotCourse: (internId: number | string, courseId: number | string) =>
+      request<InternProfile>(`/interns/${encodeURIComponent(String(internId))}/courses`, {
+        method: 'POST',
+        body: { course_id: courseId },
+      }),
+    promoteToEducator: (internId: number | string) =>
+      request<InternPromoteResponse>(
+        `/interns/${encodeURIComponent(String(internId))}/promote`,
+        { method: 'POST' }
+      ),
   },
 };

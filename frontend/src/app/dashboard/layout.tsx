@@ -13,23 +13,21 @@ import { Skeleton } from '@/components/ui/Skeleton';
 
 function DashboardSkeleton() {
   return (
-    <div className="flex min-h-screen bg-slate-50 dark:bg-slate-950">
-      <div className="hidden w-64 border-r border-slate-200 bg-white p-4 lg:block dark:border-slate-800 dark:bg-slate-900">
+    <div className="flex min-h-screen bg-[#f8fafc] dark:bg-[#09090b]">
+      <div className="hidden w-64 border-r border-slate-200 bg-white p-4 lg:block dark:border-zinc-900 dark:bg-[#09090b]">
         <Skeleton className="h-10 w-40" />
         <div className="mt-8 space-y-2.5">
-          <Skeleton className="h-9 w-full" />
-          <Skeleton className="h-9 w-full" />
-          <Skeleton className="h-9 w-full" />
-          <Skeleton className="h-9 w-full" />
+          <Skeleton className="h-9 w-full rounded-full" />
+          <Skeleton className="h-9 w-full rounded-full" />
+          <Skeleton className="h-9 w-full rounded-full" />
+          <Skeleton className="h-9 w-full rounded-full" />
         </div>
       </div>
       <div className="flex-1 p-6">
         <Skeleton className="h-12 w-64" />
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <Skeleton className="h-28 w-full rounded-xl" />
-          <Skeleton className="h-28 w-full rounded-xl" />
-          <Skeleton className="h-28 w-full rounded-xl" />
-          <Skeleton className="h-28 w-full rounded-xl" />
+        <div className="mt-6 grid grid-cols-1 gap-5 xl:grid-cols-12">
+          <Skeleton className="h-[460px] rounded-3xl xl:col-span-8" />
+          <Skeleton className="h-[460px] rounded-3xl xl:col-span-4" />
         </div>
       </div>
     </div>
@@ -50,7 +48,15 @@ function DashboardShell({ children }: { children: ReactNode }) {
   }, [isLoading, isAuthenticated, router]);
 
   if (isLoading) {
-    return <DashboardSkeleton />;
+    return (
+      <>
+        <DashboardSkeleton />
+        {/* Keep route segment mounted for Next.js instant navigation validation */}
+        <div className="hidden" aria-hidden="true">
+          {children}
+        </div>
+      </>
+    );
   }
 
   if (!isAuthenticated || !user) {
@@ -58,7 +64,10 @@ function DashboardShell({ children }: { children: ReactNode }) {
   }
 
   const requiredRole = getRoleFromPath(pathname);
-  const isAuthorized = !requiredRole || requiredRole === user.role;
+  const isAuthorized =
+    !requiredRole ||
+    requiredRole === user.role ||
+    (user.role === 'ldm' && pathname.startsWith('/dashboard/educator/batches'));
 
   return (
     <div className="flex min-h-screen overflow-x-hidden bg-[#f8fafc] dark:bg-[#09090b]">

@@ -336,7 +336,7 @@ export default function EducatorBatchesPage() {
         open={createOpen}
         onClose={() => setCreateOpen(false)}
         title="Create New Batch"
-        description="Group students into a regional cohort linked to a course."
+        description="Assign students and an approved SME course to a BCAP or CRT campus cohort."
         footer={
           <>
             <Button variant="outline" onClick={() => setCreateOpen(false)} disabled={savingBatch}>
@@ -352,7 +352,7 @@ export default function EducatorBatchesPage() {
           <Input
             label="Batch Name"
             required
-            placeholder="e.g., Fall 2026 Python Cohort A"
+            placeholder="e.g., BCAP 2026 — PSG Tech Cohort A"
             value={name}
             onChange={(e) => setName(e.target.value)}
           />
@@ -360,7 +360,7 @@ export default function EducatorBatchesPage() {
             <Input
               label="Region"
               required
-              placeholder="e.g., North America"
+              placeholder="e.g., Coimbatore / Chennai / Bengaluru"
               value={region}
               onChange={(e) => setRegion(e.target.value)}
             />
@@ -379,8 +379,20 @@ export default function EducatorBatchesPage() {
             label="Assigned Course"
             value={courseId}
             onChange={(e) => setCourseId(e.target.value)}
-            placeholder="Optional course..."
-            options={courses.map((c) => ({ value: String(c.id), label: c.title }))}
+            placeholder={
+              courses.length > 0
+                ? 'Select an approved SME course...'
+                : 'No SME courses available yet'
+            }
+            helperText={
+              courses.length > 0
+                ? `${courses.length} course(s) available from SME catalog.`
+                : 'Ask the SME or LDM to publish a course before assigning.'
+            }
+            options={courses.map((c) => ({
+              value: String(c.id),
+              label: `${c.title} (${c.is_published ? 'Approved' : 'Draft'} · ${c.difficulty})`,
+            }))}
           />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Input

@@ -24,18 +24,38 @@ export const ROLE_DEFINITIONS: Record<UserRole, RoleDefinition> = {
     badgeClass:
       'bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800/70',
   },
+  intern: {
+    label: 'Intern Trainer',
+    shortLabel: 'Intern',
+    description:
+      'In-office trainee completing SME-allotted courses under Senior Office Trainer guidance before deployment.',
+    homeRoute: '/dashboard/intern',
+    badgeClass:
+      'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-800/70',
+  },
   educator: {
     label: 'Educator',
     shortLabel: 'Educator',
-    description: 'Manage batches, monitor student progress, resolve escalation alerts, and grade labs.',
+    description:
+      'Deployed trainer managing BCAP/CRT batches, student progress, escalation alerts, and lab reviews.',
     homeRoute: '/dashboard/educator',
     badgeClass:
       'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/70',
   },
+  ldm: {
+    label: 'Learning & Delivery Manager',
+    shortLabel: 'LDM',
+    description:
+      'Manages BCAP and CRT delivery needs, requests courses from SMEs, and maps approved courses to deployed educators.',
+    homeRoute: '/dashboard/ldm',
+    badgeClass:
+      'bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200 dark:bg-fuchsia-950/60 dark:text-fuchsia-300 dark:border-fuchsia-800/70',
+  },
   sme: {
     label: 'Subject Matter Expert',
     shortLabel: 'SME',
-    description: 'Author courses and lab problems, tune adaptive hints, and analyze error diagnostics.',
+    description:
+      'Authors courses and lab problems, allots training courses to interns, approves LDM requests, and analyzes error diagnostics.',
     homeRoute: '/dashboard/sme',
     badgeClass:
       'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/70',
@@ -52,7 +72,9 @@ export const ROLE_DEFINITIONS: Record<UserRole, RoleDefinition> = {
 
 export const ROLE_OPTIONS: { value: UserRole; label: string; description: string }[] = [
   { value: 'student', label: 'Student', description: ROLE_DEFINITIONS.student.description },
-  { value: 'educator', label: 'Educator', description: ROLE_DEFINITIONS.educator.description },
+  { value: 'intern', label: 'Intern Trainer (In-Office)', description: ROLE_DEFINITIONS.intern.description },
+  { value: 'educator', label: 'Educator (Deployed Trainer)', description: ROLE_DEFINITIONS.educator.description },
+  { value: 'ldm', label: 'Learning & Delivery Manager (LDM)', description: ROLE_DEFINITIONS.ldm.description },
   { value: 'sme', label: 'Subject Matter Expert (SME)', description: ROLE_DEFINITIONS.sme.description },
   {
     value: 'regional_manager',
@@ -63,7 +85,9 @@ export const ROLE_OPTIONS: { value: UserRole; label: string; description: string
 
 export const ROLE_ROUTE_PREFIXES: Record<UserRole, string> = {
   student: '/dashboard/student',
+  intern: '/dashboard/intern',
   educator: '/dashboard/educator',
+  ldm: '/dashboard/ldm',
   sme: '/dashboard/sme',
   regional_manager: '/dashboard/manager',
 };

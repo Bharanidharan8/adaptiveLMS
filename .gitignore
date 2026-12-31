@@ -1,0 +1,8 @@
+.history/
+__pycache__/
+*.pyc
+.env
+backend/venv/
+frontend/.next/
+frontend/node_modules/
+frontend/tsconfig.tsbuildinfo
